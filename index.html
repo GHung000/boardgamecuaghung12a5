@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8a2c2c">
+  <meta name="description" content="Hội Làng — sân chơi board game trực tuyến phong cách tranh dân gian Việt Nam.">
+  <title>Hội Làng — Sân chơi Việt</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="texture" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Hội Làng - Trang chủ">
+      <img src="./assets/hoi-lang-mark.svg" alt="" class="brand-mark">
+      <span><strong>HỘI LÀNG</strong><small>SÂN CHƠI BẠN BÈ · PHONG VỊ VIỆT</small></span>
+    </a>
+    <div class="topbar-right">
+      <span class="connection" id="connectionStatus"><i></i> Đang khởi tạo</span>
+      <div id="authArea" class="auth-area">
+        <button class="btn btn-google" id="signInBtn" type="button"><span class="google-g">G</span> Đăng nhập Google</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">GẮN KẾT BẠN BÈ · GÌN GIỮ NÉT VIỆT</p>
+        <h1>Mở hội làng.<br><em>Vui một miền.</em></h1>
+        <p class="hero-desc">Một sân chơi board game trực tuyến lấy cảm hứng từ tranh dân gian Việt Nam — mộc mạc, rực rỡ và gần gũi.</p>
+        <div class="hero-actions">
+          <button class="btn btn-gold" id="browseGamesBtn">Khám phá trò chơi <span>↘</span></button>
+          <span class="hero-note">✦ 2–4 người · Chơi cùng bạn bè</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="./assets/dong-ho-hero.svg" alt="Minh họa dân gian cách điệu với trống đồng, hoa sen và chim lạc">
+      </div>
+      <div class="hero-stamp">HỘI<br>LÀNG</div>
+    </section>
+
+    <section class="announcement hidden" id="announcementBar" aria-live="polite">
+      <span>✦</span><p id="announcementText"></p>
+    </section>
+
+    <section class="section" id="gamesSection">
+      <div class="section-heading">
+        <div><p class="eyebrow">CHỌN CUỘC VUI</p><h2>Trò chơi trong hội</h2></div>
+        <p class="section-aside">Luật dễ hiểu · Vào chơi nhanh</p>
+      </div>
+      <div class="game-grid">
+        <article class="game-card">
+          <div class="game-art art-five"><img src="./assets/art-five.svg" alt="Minh họa bàn cờ ngũ hành"></div>
+          <div class="game-content"><div class="game-meta"><span>ĐẤU TRÍ</span><span>2 NGƯỜI</span></div><h3>Cờ Ngũ Hành</h3><p>Nối năm quân liên tiếp để giành phần thắng. Một cuộc so tài của sự kiên nhẫn và tính toán.</p><button class="btn btn-red create-game" data-game="five">Tạo phòng chơi <b>→</b></button></div>
+        </article>
+        <article class="game-card">
+          <div class="game-art art-memory"><img src="./assets/art-memory.svg" alt="Minh họa thẻ hoa sen và chim"></div>
+          <div class="game-content"><div class="game-meta"><span>GHI NHỚ</span><span>2–4 NGƯỜI</span></div><h3>Lật Ô Hoa Sen</h3><p>Tìm những cặp hình dân gian giống nhau. Ai nhớ tốt và gom được nhiều cặp nhất sẽ thắng.</p><button class="btn btn-red create-game" data-game="memory">Tạo phòng chơi <b>→</b></button></div>
+        </article>
+        <article class="game-card">
+          <div class="game-art art-cards"><img src="./assets/art-cards.svg" alt="Minh họa các thẻ bài màu sắc"></div>
+          <div class="game-content"><div class="game-meta"><span>BÀI CHIẾN THUẬT</span><span>2–4 NGƯỜI</span></div><h3>Bài Sắc Màu</h3><p>Đánh lá cùng màu hoặc cùng số. Chọn thời điểm ra bài hợp lý để về đích trước đối thủ.</p><button class="btn btn-red create-game" data-game="colors">Tạo phòng chơi <b>→</b></button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section room-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">HẸN BẠN VÀO HỘI</p><h2>Phòng đang chờ</h2></div>
+        <button class="btn btn-outline" id="refreshRoomsBtn">↻ Làm mới</button>
+      </div>
+      <div class="room-toolbar">
+        <label class="input-wrap"><span>MÃ PHÒNG</span><input id="roomCodeInput" maxlength="6" placeholder="VD: SEN123" autocomplete="off"></label>
+        <button class="btn btn-red" id="joinByCodeBtn">Vào phòng <b>→</b></button>
+      </div>
+      <div id="openRooms" class="open-rooms"><div class="empty-state">Đăng nhập để xem các phòng đang mở.</div></div>
+    </section>
+
+    <section class="section profile-section hidden" id="profileSection">
+      <div class="section-heading"><div><p class="eyebrow">GÓC CỦA BẠN</p><h2>Hồ sơ người chơi</h2></div></div>
+      <div class="profile-card">
+        <img id="profileAvatar" src="./assets/avatar-default.svg" alt="Ảnh đại diện">
+        <div class="profile-details"><strong id="profileName">Người chơi</strong><span id="profileEmail"></span><small id="profileStats">Hãy vào một phòng để bắt đầu.</small></div>
+        <button class="btn btn-outline" id="signOutBtn">Đăng xuất</button>
+      </div>
+    </section>
+
+    <section class="section admin-section hidden" id="adminSection">
+      <div class="section-heading"><div><p class="eyebrow">CHỈ DÀNH CHO CHỦ WEBSITE</p><h2>Bàn quản lý Hội Làng</h2></div><span class="admin-seal">QUẢN TRỊ</span></div>
+      <div class="admin-grid">
+        <div class="admin-card"><span class="admin-number" id="adminRoomCount">—</span><span>Tổng phòng gần đây</span></div>
+        <div class="admin-card"><span class="admin-number" id="adminWaitingCount">—</span><span>Phòng đang chờ</span></div>
+        <div class="admin-card"><span class="admin-number" id="adminPlayingCount">—</span><span>Phòng đang chơi</span></div>
+      </div>
+      <div class="admin-panel">
+        <h3>Thông báo toàn website</h3>
+        <textarea id="adminAnnouncement" rows="3" maxlength="240" placeholder="Viết thông báo ngắn cho người chơi..."></textarea>
+        <div class="admin-actions"><button class="btn btn-red" id="saveAnnouncementBtn">Lưu thông báo</button><button class="btn btn-outline" id="clearAnnouncementBtn">Gỡ thông báo</button></div>
+      </div>
+      <div class="admin-panel">
+        <div class="admin-panel-heading"><h3>Quản lý phòng gần đây</h3><button class="btn btn-outline btn-small" id="adminRefreshBtn">Tải lại</button></div>
+        <div id="adminRooms" class="admin-rooms"><p class="muted">Chưa tải danh sách.</p></div>
+      </div>
+      <p class="admin-warning">Quyền quản trị được xác thực bằng UID trong Firestore Security Rules. Không dựa vào việc ẩn/hiện giao diện.</p>
+    </section>
+
+    <section class="how-section">
+      <div class="how-card"><span>01</span><div><h3>Đăng nhập</h3><p>Dùng tài khoản Google của bạn để lưu hồ sơ và tham gia phòng.</p></div></div>
+      <div class="how-card"><span>02</span><div><h3>Tạo hoặc nhập mã</h3><p>Chọn trò chơi, tạo phòng rồi gửi mã phòng cho bạn bè.</p></div></div>
+      <div class="how-card"><span>03</span><div><h3>Cùng vào hội</h3><p>Các nước đi được cập nhật trực tiếp trên thiết bị của người chơi.</p></div></div>
+    </section>
+  </main>
+
+  <footer><img src="./assets/hoi-lang-mark.svg" alt="" width="28"><span>HỘI LÀNG · Board game trực tuyến phong vị Việt</span><span class="footer-right">Lấy cảm hứng từ tranh dân gian Đông Hồ</span></footer>
+
+  <dialog id="roomDialog" class="room-dialog">
+    <div class="dialog-head"><div><p class="eyebrow">GÓC HẸN BẠN BÈ</p><h2 id="dialogTitle">Phòng chơi</h2></div><button class="icon-btn" id="closeRoomBtn" aria-label="Đóng">×</button></div>
+    <div id="dialogBody"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
